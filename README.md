@@ -48,37 +48,6 @@ Base model for NER: `DeepPavlov/bert-base-bg-cs-pl-ru-cased`
 
 Data annotation was performed in [LightTag](https://www.lighttag.io/).
 
----
-
-## Quick Start
-
-```python
-from transformers import pipeline
-
-# NER: extract entities from text
-ner = pipeline(
-    "token-classification",
-    model="Lolimorimorf/damage_trigger_effect_location_final",
-    tokenizer="DeepPavlov/bert-base-bg-cs-pl-ru-cased",
-)
-
-# Classifier: label editorial stance
-classifier = pipeline(
-    model="Lolimorimorf/ranlp_2023_russian_propaganda_opposition_model",
-    tokenizer="DeepPavlov/bert-base-bg-cs-pl-ru-cased",
-)
-
-text = "В результате ракетного удара по Харьковской области произошли разрушения жилых домов."
-
-print(classifier(text[:1500]))
-# [{'label': 'LABEL_1', 'score': 0.92}]
-
-print(ner(text))
-# [{'entity': 'B-damage_trigger', 'word': 'ракетного', ...}, ...]
-```
-
----
-
 ## Repository Structure
 
 ```
@@ -121,24 +90,6 @@ BERT tokenises Russian words into sub-word pieces. A post-processing step merges
 | Weight decay | 0.01 |
 | Max token length | 510 |
 | Evaluation strategy | Per epoch (seqeval) |
-
----
-
-## Reproducing
-
-```bash
-pip install -r requirements.txt
-```
-
-Set the regions reference file path in the script:
-```python
-REGIONS_FILE = "/your/path/regions.xlsx"
-```
-
-Run:
-```bash
-python damage_trigger_extraction_pipeline.py
-```
 
 ---
 
